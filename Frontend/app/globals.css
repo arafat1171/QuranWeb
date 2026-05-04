@@ -416,6 +416,14 @@ button {
   display: grid;
 }
 
+.searchFilterPanel {
+  width: min(745px, calc(100vw - 58px));
+  height: min(568px, calc(100vh - 34px));
+  max-height: min(568px, calc(100vh - 34px));
+  grid-template-rows: auto minmax(0, 1fr);
+  border-radius: 18px;
+}
+
 .searchModalHeader {
   display: flex;
   min-height: 66px;
@@ -489,10 +497,21 @@ button {
 }
 
 .searchIconButton:hover,
-.searchFilterButton:hover {
+.searchFilterButton:hover,
+.searchIconButtonActive {
   border-color: rgba(var(--primary-rgb), 0.25);
   color: var(--primary-strong);
   background: rgba(var(--primary-rgb), 0.12);
+}
+
+.searchIconButtonActive {
+  color: #fff;
+  background: var(--primary);
+}
+
+.searchIconButtonActive:hover {
+  color: #fff;
+  background: var(--primary-strong);
 }
 
 .searchModalSection {
@@ -539,13 +558,20 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  width: fit-content;
+  width: 100%;
+  min-height: 42px;
   border: 0;
+  border-radius: 8px;
   background: transparent;
   color: var(--text);
   font-size: 0.9rem;
   font-weight: 400;
-  padding: 4px 0;
+  padding: 0 12px;
+  text-align: left;
+}
+
+.searchRecentRow:hover {
+  background: var(--surface-2);
 }
 
 .searchRecentRow strong {
@@ -588,6 +614,287 @@ button {
 
 .searchSuggestionRow svg {
   color: var(--muted-2);
+}
+
+.searchFilterHeader {
+  min-height: 70px;
+  padding-inline: 26px;
+}
+
+.searchFilterHeader .searchModalQuery input {
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.searchFilterBody {
+  display: grid;
+  min-height: 0;
+  grid-template-columns: 298px minmax(0, 1fr);
+  overflow: hidden;
+}
+
+.searchFilterSide {
+  display: grid;
+  align-content: start;
+  gap: 26px;
+  border-right: 1px solid var(--border);
+  padding: 15px 26px 26px;
+}
+
+.searchFilterGroup {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+
+.searchFilterGroup legend {
+  margin: 0 0 4px;
+  color: var(--text-strong);
+  font-size: 0.94rem;
+  font-weight: 500;
+}
+
+.filterRadio {
+  position: relative;
+  display: flex;
+  min-height: 29px;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted-2);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.filterRadio input,
+.translatorOption input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.filterRadioMark {
+  position: relative;
+  display: inline-block;
+  width: 19px;
+  height: 19px;
+  flex: 0 0 19px;
+  border: 2px solid #839790;
+  border-radius: 999px;
+  background: var(--surface);
+}
+
+.filterRadioMark::after {
+  position: absolute;
+  inset: 3px;
+  border-radius: inherit;
+  background: var(--primary);
+  content: "";
+  opacity: 0;
+  transform: scale(0.7);
+  transition:
+    opacity 140ms ease,
+    transform 140ms ease;
+}
+
+.filterRadioActive {
+  color: var(--muted-2);
+}
+
+.filterRadioActive .filterRadioMark {
+  border-color: var(--primary);
+}
+
+.filterRadioActive .filterRadioMark::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.searchFilterMain {
+  display: grid;
+  min-height: 0;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 12px;
+  padding: 14px 26px 26px 37px;
+}
+
+.translatorSearchRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 32px;
+  align-items: center;
+  gap: 12px;
+}
+
+.translatorSearchControl {
+  display: grid;
+  height: 43px;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  border-radius: 8px;
+  color: var(--muted);
+  background: var(--surface-2);
+  padding: 0 15px;
+}
+
+.translatorSearchControl input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  color: var(--text-strong);
+  background: transparent;
+}
+
+.translatorSearchControl input::placeholder {
+  color: var(--muted);
+}
+
+.translatorSearchControl input:disabled {
+  cursor: default;
+}
+
+.translatorMetaIcon {
+  display: inline-grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  color: #9cada6;
+}
+
+.translatorGroupList {
+  display: grid;
+  min-height: 0;
+  align-content: start;
+  gap: 10px;
+  overflow: auto;
+  padding: 0 6px 10px 0;
+}
+
+.translatorGroup {
+  display: grid;
+  gap: 10px;
+}
+
+.translatorGroupHeader {
+  display: grid;
+  width: 100%;
+  min-height: 37px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  border: 0;
+  border-radius: 8px;
+  color: var(--text-strong);
+  background: var(--surface-2);
+  padding: 0 12px;
+  text-align: left;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.translatorGroupHeader svg {
+  color: var(--muted);
+}
+
+.translatorOptionList {
+  display: grid;
+  gap: 9px;
+  padding: 0 12px 12px;
+}
+
+.translatorOption {
+  position: relative;
+  display: flex;
+  min-height: 22px;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.translatorCheckbox {
+  position: relative;
+  display: inline-grid;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  place-items: center;
+  border: 2px solid #d8e0dd;
+  border-radius: 4px;
+  background: var(--surface);
+}
+
+.translatorCheckbox::after {
+  width: 5px;
+  height: 9px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  content: "";
+  opacity: 0;
+  transform: rotate(45deg) scale(0.8);
+}
+
+.translatorOptionActive .translatorCheckbox {
+  border-color: var(--primary);
+  background: var(--primary);
+}
+
+.translatorOptionActive .translatorCheckbox::after {
+  opacity: 1;
+}
+
+.translatorEmptyState {
+  display: grid;
+  min-height: 180px;
+  place-items: center;
+  align-content: center;
+  gap: 10px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.translatorEmptyState strong {
+  color: var(--muted-2);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.searchFilterFooter {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  background: var(--surface);
+  padding-top: 12px;
+  box-shadow: 0 -14px 22px var(--surface);
+}
+
+.searchFilterFooterButton {
+  min-height: 56px;
+  border: 0;
+  border-radius: 8px;
+  color: var(--text-strong);
+  background: var(--surface-2);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.searchFilterFooterButton:hover {
+  background: rgba(var(--primary-rgb), 0.12);
+  color: var(--primary-strong);
+}
+
+.searchFilterFooterButtonPrimary {
+  color: #fff;
+  background: var(--primary);
+}
+
+.searchFilterFooterButtonPrimary:hover {
+  color: #fff;
+  background: var(--primary-strong);
 }
 
 .iconRail {
@@ -646,7 +953,8 @@ button {
 .railButton:hover,
 .railButtonActive,
 .iconButton:hover,
-.ayahActionButton:hover {
+.ayahActionButton:hover,
+.ayahActionButtonActive {
   color: var(--primary-strong);
   background: rgba(var(--primary-rgb), 0.12);
   border-color: rgba(var(--primary-rgb), 0.22);
@@ -772,6 +1080,106 @@ button {
   gap: 8px;
   overflow: auto;
   padding: 0 24px 24px;
+}
+
+.searchSidebarPanel {
+  display: grid;
+  align-content: start;
+  gap: 28px;
+  overflow: auto;
+  padding: 30px 24px 34px;
+}
+
+.searchSidebarTitle {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--primary);
+}
+
+.searchSidebarTitle h2,
+.searchSidebarGroup h3,
+.searchSidebarHint p {
+  margin: 0;
+}
+
+.searchSidebarTitle h2 {
+  color: var(--primary-strong);
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+
+.searchSidebarGroup {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+
+.searchSidebarGroup legend,
+.searchSidebarGroup h3 {
+  color: var(--text-strong);
+  font-size: 0.98rem;
+  font-weight: 500;
+}
+
+.searchSidebarRadio {
+  min-height: 36px;
+  gap: 12px;
+  font-size: 0.96rem;
+}
+
+.searchSidebarMatchGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.searchSidebarHint {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px;
+  border-radius: 16px;
+  color: var(--text);
+  background: rgba(var(--primary-rgb), 0.08);
+  padding: 16px 14px;
+}
+
+.searchSidebarHint svg {
+  color: var(--primary);
+  margin-top: 2px;
+}
+
+.searchSidebarHint p {
+  font-size: 0.92rem;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.searchSidebarSelect {
+  display: grid;
+  width: 100%;
+  min-height: 54px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  border: 0;
+  border-radius: 8px;
+  color: var(--text);
+  background: var(--surface-2);
+  padding: 0 16px;
+  text-align: left;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.searchSidebarSelect svg {
+  color: var(--muted-2);
+}
+
+.searchSidebarSelect:hover {
+  color: var(--primary-strong);
+  background: rgba(var(--primary-rgb), 0.12);
 }
 
 .surahCard {
@@ -1149,10 +1557,104 @@ button {
   font-size: 0.98rem;
 }
 
+.ayahActions small {
+  max-width: 76px;
+  color: var(--muted-2);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+}
+
 .ayahActionButton {
   width: 34px;
   height: 34px;
   border-radius: 10px;
+}
+
+.ayahActionMenuWrap {
+  position: relative;
+}
+
+.ayahMoreMenu {
+  position: absolute;
+  top: -2px;
+  left: calc(100% + 12px);
+  z-index: 25;
+  display: grid;
+  min-width: 196px;
+  gap: 2px;
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 18px 45px rgba(22, 33, 25, 0.16);
+  padding: 12px;
+}
+
+.ayahMoreMenu button {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 10px;
+  color: var(--muted-2);
+  background: transparent;
+  padding: 0 10px;
+  text-align: left;
+  transition:
+    background 160ms ease,
+    color 160ms ease;
+}
+
+.ayahMoreMenu button:hover {
+  color: var(--primary-strong);
+  background: rgba(var(--primary-rgb), 0.1);
+}
+
+.ayahDetailsPanel {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+  gap: 14px;
+  align-items: center;
+  max-width: 860px;
+  border: 1px solid rgba(var(--primary-rgb), 0.16);
+  border-radius: 14px;
+  background: rgba(var(--primary-rgb), 0.06);
+  padding: 16px;
+}
+
+.ayahDetailItem {
+  display: grid;
+  gap: 3px;
+}
+
+.ayahDetailItem strong {
+  color: var(--muted);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+}
+
+.ayahDetailItem p {
+  margin: 0;
+  color: var(--text-strong);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.ayahTextButton {
+  min-height: 40px;
+  border: 1px solid rgba(var(--primary-rgb), 0.2);
+  border-radius: 10px;
+  color: var(--primary-strong);
+  background: var(--surface);
+  padding: 0 14px;
+  font-weight: 700;
+}
+
+.ayahTextButton:hover {
+  background: rgba(var(--primary-rgb), 0.12);
 }
 
 .ayahContent {
@@ -1186,6 +1688,31 @@ button {
   color: var(--text);
   font-size: var(--reader-translation-size);
   line-height: 1.75;
+}
+
+.searchHighlight {
+  border-radius: 2px;
+  background: #fff200;
+  color: #111;
+  padding: 0 2px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.readerActionNotice {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--player-mobile-height) + 24px);
+  z-index: 120;
+  transform: translateX(-50%);
+  border: 1px solid rgba(var(--primary-rgb), 0.2);
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: 0 16px 40px rgba(22, 33, 25, 0.16);
+  color: var(--primary-strong);
+  padding: 10px 16px;
+  font-size: 0.86rem;
+  font-weight: 700;
 }
 
 .readerEmpty {
@@ -1866,9 +2393,50 @@ button {
     flex-direction: row;
     justify-content: flex-start;
   }
+
+  .ayahMoreMenu {
+    top: calc(100% + 8px);
+    left: 0;
+  }
+
+  .ayahDetailsPanel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ayahTextButton {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 720px) {
+  .searchFilterPanel {
+    width: min(94vw, 560px);
+  }
+
+  .searchFilterBody {
+    grid-template-columns: 1fr;
+    overflow: auto;
+  }
+
+  .searchFilterSide {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+    padding: 18px;
+  }
+
+  .searchFilterMain {
+    min-height: 420px;
+    padding: 16px 18px 20px;
+  }
 }
 
 @media (max-width: 560px) {
+  .ayahDetailsPanel {
+    grid-template-columns: 1fr;
+  }
+
   .headerBrand p {
     display: none;
   }
@@ -1885,6 +2453,43 @@ button {
   .themeModeButton {
     width: 28px;
     height: 28px;
+  }
+
+  .searchModal {
+    padding: 10px;
+  }
+
+  .searchModalPanel,
+  .searchFilterPanel {
+    width: calc(100vw - 20px);
+    max-height: calc(100vh - 20px);
+    border-radius: 16px;
+  }
+
+  .searchModalHeader,
+  .searchFilterHeader {
+    min-height: 64px;
+    padding-inline: 14px;
+  }
+
+  .searchModalControls {
+    gap: 6px;
+  }
+
+  .searchFilterButton {
+    max-width: 104px;
+    overflow: hidden;
+    padding-inline: 10px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .searchFilterSide {
+    grid-template-columns: 1fr;
+  }
+
+  .searchFilterFooterButton {
+    min-height: 54px;
   }
 
   .surahSidebar {

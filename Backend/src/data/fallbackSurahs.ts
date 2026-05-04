@@ -1,4 +1,6 @@
-export const fallbackSurahs = [
+import type { FallbackSurah, SurahDetail } from "../types.js";
+
+export const fallbackSurahs: FallbackSurah[] = [
   {
     number: 1,
     name: "Al-Fatihah",
@@ -57,7 +59,7 @@ export const fallbackSurahs = [
   }
 ];
 
-export const fallbackSurahDetails = {
+export const fallbackSurahDetails: Record<number, SurahDetail> = {
   1: {
     number: 1,
     name: "Al-Fatihah",

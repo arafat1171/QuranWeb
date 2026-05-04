@@ -1,6 +1,12 @@
 import QuranBrowser from "../../components/QuranBrowser";
 
-export default async function SurahPage({ params }) {
+interface SurahPageProps {
+  params: Promise<{
+    surahNumber: string;
+  }>;
+}
+
+export default async function SurahPage({ params }: SurahPageProps) {
   const { surahNumber } = await params;
   const parsedNumber = Number(surahNumber);
   const initialSurahNumber =
